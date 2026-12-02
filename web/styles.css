@@ -862,6 +862,23 @@ h1 {
   color: #fff;
 }
 
+.club-search {
+  width: min(100%, 320px);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(13, 63, 57, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.club-search:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
+}
+
 .filter-summary {
   margin: 0 0 30px;
   color: rgba(29, 43, 42, 0.7);

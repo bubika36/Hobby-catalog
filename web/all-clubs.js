@@ -8,6 +8,10 @@ const parentFilterRow = document.querySelector(".filter-row-main");
 const subFilterRow = document.querySelector(".filter-row-sub");
 const filterSummary = document.querySelector(".filter-summary");
 const clubResults = document.querySelector(".club-results");
+const clubSearch = document.querySelector(".club-search");
+
+// Lowercase without accents, so "gyor" finds "Győr".
+const normalizeText = (text) => (text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 // "all-clubs.html" -> all clubs, "all-clubs.html?category=2" -> preselect main category 2 (Mozgás).
 const preselectedCategoryId = Number(new URLSearchParams(window.location.search).get("category"));
@@ -97,10 +101,12 @@ const updateAllClubsView = () => {
 
   const activeId = categoryId ?? parentId;
   const matchingIds = new Set(getSubtreeIds(activeId));
+  const query = normalizeText(clubSearch.value.trim());
 
   // Every matching club appears once, under its most specific category within the filter.
   const clubsByCategoryId = new Map();
   allClubs.forEach((club) => {
+    if (query && !normalizeText(`${club.name} ${club.city}`).includes(query)) return;
     const category = getMostSpecificCategory(club.categoryIds.filter((id) => matchingIds.has(id)));
     if (!category) return;
     if (!clubsByCategoryId.has(category.id)) clubsByCategoryId.set(category.id, []);
@@ -117,6 +123,8 @@ const updateAllClubsView = () => {
 
   clubResults.replaceChildren(...groups.map(({ category, clubs }) => createClubGroup(category, clubs)));
 };
+
+clubSearch.addEventListener("input", updateAllClubsView);
 
 parentFilterRow.addEventListener("click", (event) => {
   const button = event.target.closest(".filter-button");
