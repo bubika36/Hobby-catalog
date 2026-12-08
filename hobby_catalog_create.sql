@@ -1,6 +1,9 @@
 -- ============================================================
 -- HOBBY CATALOG - 1. adatbazis es tablak letrehozasa
 -- Futtasd elsokent, utana: hobby_catalog_data.sql
+--
+-- VIGYAZAT: minden tablat TOROL es uresen hoz letre, az adatok elvesznek!
+-- Csak ures vagy helyi adatbazison futtasd, SOHA a kozos szerveren (prod/dev).
 -- ============================================================
 
 CREATE DATABASE IF NOT EXISTS hobby_catalog
