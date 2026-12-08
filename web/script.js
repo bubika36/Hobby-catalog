@@ -1,6 +1,6 @@
 const chatButton = document.querySelector(".chat-bubble");
 const chatPopup = document.querySelector("#chat-popup");
-const chatCloseButton = document.querySelector(".chat-popup-close");
+const chatCloseButton = chatPopup.querySelector(".chat-popup-close");
 
 chatButton.addEventListener("click", () => {
   if (chatPopup.open) {
@@ -26,6 +26,41 @@ document.addEventListener("pointerdown", (event) => {
   ) {
     chatPopup.close();
   }
+});
+
+const authDialog = document.querySelector("#auth-dialog");
+const authTabs = authDialog.querySelectorAll("[data-auth-tab]");
+const authForms = authDialog.querySelectorAll("[data-auth-form]");
+const authStatus = authDialog.querySelector(".auth-status");
+
+document.querySelectorAll("[data-auth-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    button.closest("details")?.removeAttribute("open");
+    authDialog.showModal();
+  });
+});
+
+authDialog.querySelector("[data-auth-close]").addEventListener("click", () => authDialog.close());
+
+// The dialog itself is only the backdrop around .auth-panel, so a click on it is outside the form.
+authDialog.addEventListener("click", (event) => {
+  if (event.target === authDialog) authDialog.close();
+});
+
+authTabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
+    authTabs.forEach((other) => other.setAttribute("aria-pressed", String(other === tab)));
+    authForms.forEach((form) => (form.hidden = form.dataset.authForm !== tab.dataset.authTab));
+    authStatus.textContent = "";
+  });
+});
+
+authForms.forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    // shortcut: no auth API yet, the forms only validate; send them to the backend once login/register routes exist
+    authStatus.textContent = "A fiókkezelés hamarosan elérhető.";
+  });
 });
 
 const siteHeader = document.querySelector(".site-header");

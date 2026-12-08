@@ -1345,6 +1345,166 @@ h1 {
   background: rgba(13, 63, 57, 0.16);
 }
 
+/* Looks the same as the nav links next to it */
+.nav-auth {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.main-nav .nav-auth {
+  padding: 10px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.main-nav .nav-auth:hover,
+.main-nav .nav-auth:focus-visible {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.mobile-dropdown .nav-auth {
+  padding: 11px 12px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.mobile-dropdown .nav-auth:hover,
+.mobile-dropdown .nav-auth:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.auth-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(8, 30, 26, 0.35);
+}
+
+.auth-dialog::backdrop {
+  background: rgba(8, 30, 26, 0.6);
+}
+
+.auth-panel {
+  display: grid;
+  gap: 14px;
+  padding: 26px;
+}
+
+.auth-dialog .chat-popup-header {
+  margin: 0;
+}
+
+.auth-dialog h2 {
+  margin: 0;
+  color: var(--green-900);
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(13, 63, 57, 0.08);
+}
+
+.auth-tabs button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tabs [aria-pressed="true"] {
+  background: #fff;
+  color: var(--green-900);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-form[hidden] {
+  display: none;
+}
+
+.auth-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.auth-form input {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #b8b5ad;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.auth-form input:focus-visible {
+  border-color: var(--green-700);
+  outline: 2px solid var(--green-700);
+  outline-offset: 1px;
+}
+
+.auth-submit {
+  min-height: 46px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-800);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-submit:hover,
+.auth-submit:focus-visible {
+  background: var(--green-700);
+}
+
+.auth-status {
+  margin: 0;
+  color: var(--green-700);
+  font-size: 0.9rem;
+}
+
+.auth-status:empty {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .topbar,
   .content-shell {
